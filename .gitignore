@@ -1,0 +1,23 @@
+# Secrets : jamais sur GitHub (sauf l'exemple sans vraies valeurs)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python : cache et environnement virtuel, recréés sur chaque PC
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Données téléchargées : trop lourdes, et l'ETL sait les retélécharger
+data/
+*.csv
+
+# Journaux
+*.log
+
+# Fichiers créés par Windows
+Thumbs.db
+desktop.ini
