@@ -1,0 +1,26 @@
+# CODEOWNERS — qui doit relire quoi.
+# GitHub demande automatiquement la relecture des propriétaires listés.
+# Avec la règle « Require review from Code Owners » sur main, la PR ne peut pas
+# être fusionnée sans leur approbation. L'auteur d'une PR ne peut pas s'approuver
+# lui-même : c'est donc toujours l'AUTRE membre qui valide.
+#
+# ⚠️ Remplacer PSEUDO_RAYAN par le pseudo GitHub de Rayan.
+# Règle de lecture : la DERNIÈRE ligne qui correspond à un fichier l'emporte.
+
+# --- Conteneurs ---
+Dockerfile*                  @PSEUDO_RAYAN @ntentie
+.dockerignore                @PSEUDO_RAYAN @ntentie
+docker-compose*.yml          @PSEUDO_RAYAN @ntentie
+compose*.yml                 @PSEUDO_RAYAN @ntentie
+
+# --- Reverse proxy (Nginx) ---
+/proxy/                      @PSEUDO_RAYAN @ntentie
+
+# --- Dépendances (chaîne d'approvisionnement) ---
+requirements*.txt            @PSEUDO_RAYAN @ntentie
+
+# --- Variables d'environnement (modèle, jamais les vraies valeurs) ---
+.env.example                 @PSEUDO_RAYAN @ntentie
+
+# --- CI/CD et règles du dépôt : un pipeline modifié peut tout contourner ---
+/.github/                    @PSEUDO_RAYAN @ntentie

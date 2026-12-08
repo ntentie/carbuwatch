@@ -1,0 +1,34 @@
+name: "✨ Fonctionnalité ou tâche"
+description: Proposer une nouvelle fonctionnalité ou une tâche technique
+labels: ["type: feature"]
+body:
+  - type: textarea
+    id: why
+    attributes:
+      label: Pourquoi ?
+      description: Quel problème cela résout-il, ou qu'est-ce que cela apporte ?
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Quoi ?
+      description: Ce qu'il faut faire, en quelques lignes.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Critères de fin
+      description: Une case par critère vérifiable.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: checkboxes
+    id: security
+    attributes:
+      label: Sécurité
+      options:
+        - label: Ce ticket touche à la sécurité (secrets, réseau, accès, images) et doit être relu par le référent sécurité
