@@ -4,23 +4,23 @@
 # être fusionnée sans leur approbation. L'auteur d'une PR ne peut pas s'approuver
 # lui-même : c'est donc toujours l'AUTRE membre qui valide.
 #
-# ⚠️ Remplacer PSEUDO_RAYAN par le pseudo GitHub de Rayan.
+# 
 # Règle de lecture : la DERNIÈRE ligne qui correspond à un fichier l'emporte.
 
 # --- Conteneurs ---
-Dockerfile*                  @PSEUDO_RAYAN @ntentie
-.dockerignore                @PSEUDO_RAYAN @ntentie
-docker-compose*.yml          @PSEUDO_RAYAN @ntentie
-compose*.yml                 @PSEUDO_RAYAN @ntentie
+Dockerfile*                  @WilfriedRayan @ntentie
+.dockerignore                @WilfriedRayan @ntentie
+docker-compose*.yml          @WilfriedRayan @ntentie
+compose*.yml                 @WilfriedRayan @ntentie
 
 # --- Reverse proxy (Nginx) ---
-/proxy/                      @PSEUDO_RAYAN @ntentie
+/proxy/                      @WilfriedRayan @ntentie
 
 # --- Dépendances (chaîne d'approvisionnement) ---
-requirements*.txt            @PSEUDO_RAYAN @ntentie
+requirements*.txt            @WilfriedRayan @ntentie
 
 # --- Variables d'environnement (modèle, jamais les vraies valeurs) ---
-.env.example                 @PSEUDO_RAYAN @ntentie
+.env.example                 @WilfriedRayan @ntentie
 
 # --- CI/CD et règles du dépôt : un pipeline modifié peut tout contourner ---
-/.github/                    @PSEUDO_RAYAN @ntentie
+/.github/                    @WilfriedRayan @ntentie

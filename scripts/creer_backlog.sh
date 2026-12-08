@@ -19,7 +19,7 @@ set -euo pipefail   # arrête le script à la première erreur
 
 # --- À REMPLIR : vos identifiants GitHub (pas vos noms) ----------------------
 DIOVANI_GH="ntentie"   # ex. : diovani-ntentie
-RAYAN_GH=""     # ex. : rayan-kamhoua
+RAYAN_GH="WilfriedRayan"     # ex. : rayan-kamhoua
 # Laissés vides, les issues sont créées sans assignation (à faire à la main).
 
 # --- Fonctions ---------------------------------------------------------------
