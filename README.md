@@ -116,7 +116,7 @@ Dès aujourd'hui, toute tâche touchant à la sécurité est relue par le réfé
 | | Rôle | Responsabilités |
 |---|---|---|
 | **[Diovani Ntentie](https://github.com/ntentie)** | Chef de projet technique, DevOps et data | Pilotage du projet, planification des sprints, attribution des tickets, gestion des bugs, revue de code |
-| **[Rayan Kamhoua](https://github.com/PSEUDO_RAYAN)** | Référent sécurité, DevOps et cybersécurité | Revue sécurité, durcissement, outils de scan, réponse aux vulnérabilités |
+| **[Rayan Kamhoua](https://github.com/WilfriedRayan)** | Référent sécurité, DevOps et cybersécurité | Revue sécurité, durcissement, outils de scan, réponse aux vulnérabilités |
  
 Les deux membres interviennent sur **toutes** les briques (données, API, conteneurs, CI/CD, cloud) grâce à une rotation des tâches à chaque sprint.
  

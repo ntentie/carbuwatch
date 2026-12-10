@@ -1,0 +1,56 @@
+name: "🐛 Bug"
+description: Signaler quelque chose qui ne fonctionne pas comme prévu
+title: "[Bug] "
+labels: ["type: bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de décrire le bug assez précisément pour que quelqu'un d'autre puisse le reproduire.
+        Le tech lead triera ce ticket (priorité, assignation) lors de sa routine quotidienne.
+  - type: dropdown
+    id: service
+    attributes:
+      label: Service concerné
+      options: [proxy, api, dashboard, etl, db, ci-cd, aws, autre]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Étapes pour reproduire
+      placeholder: |
+        1. Lancer docker compose up
+        2. Ouvrir https://localhost/api/prix
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Résultat attendu
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Résultat obtenu
+      description: Message d'erreur, extrait de `docker logs`, capture d'écran…
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version ou commit
+      placeholder: v0.2.0 ou 3f2a9c1
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Gravité selon toi
+      description: Le tech lead fixe la priorité définitive (P0, P1, P2).
+      options:
+        - Bloquant (plus rien ne marche)
+        - Gênant (une fonction ne marche pas)
+        - Mineur (détail, affichage)
+    validations:
+      required: true
