@@ -72,11 +72,11 @@ label "ci-cd"    "C2E0C6" "Pipeline GitHub Actions"
 label "cloud"    "F9D0C4" "Déploiement AWS"
 
 # --- 2. Milestones -----------------------------------------------------------
-S1="Sprint 1 - Cadrage et données (v0.1.0)"
-S2="Sprint 2 - API et tableau de bord (v0.2.0)"
-S3="Sprint 3 - Assemblage et sécurité (v0.3.0)"
-S4="Sprint 4 - CI/CD (v0.4.0)"
-S5="Sprint 5 - Déploiement AWS (v1.0.0)"
+S1="Sprint 1 : v0.1.0"
+S2="Sprint 2 : v0.2.0"
+S3="Sprint 3 : v0.3.0"
+S4="Sprint 4 : v0.4.0"
+S5="Sprint 5 : v1.0.0"
 V2="Version 2"
 milestone "$S1" "Dépôt, règles d'équipe, PostgreSQL, ETL qui appelle l'API"
 milestone "$S2" "API en lecture seule, Metabase, moindre privilège"
@@ -172,9 +172,9 @@ issue "Release v0.1.0" "type: chore,P1" "$S1" D \
 - [ ] Revue + rétro du sprint faites"
 
 # =============================================================================
-# SPRINT 2 — Diovani : API · Rayan : Metabase et utilisateurs de la base
+# SPRINT 2 — Diovani : Metabase et tests de l'API · Rayan : API et utilisateurs de la base
 # =============================================================================
-issue "API FastAPI en lecture seule" "type: feature,P1,api" "$S2" D \
+issue "API FastAPI en lecture seule" "type: feature,P1,api" "$S2" R \
 "**Critères de fin**
 - [ ] Endpoint des derniers prix (filtre par carburant et par département)
 - [ ] Endpoint /health pour les healthchecks"
@@ -195,7 +195,7 @@ issue "Utilisateurs PostgreSQL à moindre privilège" "type: feature,P1,securite
 - [ ] Un utilisateur en lecture seule pour l'API et Metabase
 - [ ] Aucun service n'utilise le super-utilisateur postgres"
 
-issue "Metabase : 3 graphiques sur les prix des carburants" "type: feature,P1,data" "$S2" R \
+issue "Metabase : 3 graphiques sur les prix des carburants" "type: feature,P1,data" "$S2" D \
 "**Critères de fin**
 - [ ] Metabase utilise l'utilisateur en lecture seule
 - [ ] Évolution des prix, carte des stations, comparaison par région"
@@ -222,7 +222,7 @@ issue "Healthchecks et redémarrage automatique" "type: feature,P1,devops" "$S3"
 - [ ] Politique de redémarrage définie
 - [ ] L'API attend que la base soit prête"
 
-issue "Planifier l'ETL toutes les 30 minutes" "type: feature,P1,devops,data" "$S3" R \
+issue "Planifier l'ETL toutes les 30 minutes" "type: feature,P1,devops,data" "$S3" D \
 "**Critères de fin**
 - [ ] L'ETL tourne tout seul toutes les 30 minutes
 - [ ] Le choix de la méthode est expliqué dans un ADR"
@@ -237,7 +237,7 @@ issue "Reverse proxy nginx en HTTPS (certificat local)" "type: feature,P1,securi
 - [ ] Le proxy route vers l'API et Metabase
 - [ ] HTTP redirige vers HTTPS"
 
-issue "En-têtes de sécurité et limitation des requêtes" "type: feature,P1,securite" "$S3" D \
+issue "En-têtes de sécurité et limitation des requêtes" "type: feature,P1,securite" "$S3" R \
 "**Critères de fin**
 - [ ] En-têtes de sécurité configurés sur nginx
 - [ ] Limitation du nombre de requêtes par client"
