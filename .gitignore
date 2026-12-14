@@ -14,6 +14,7 @@ venv/
 # Données téléchargées : trop lourdes, et l'ETL sait les retélécharger
 data/
 *.csv
+*.zip
 
 # Journaux
 *.log
