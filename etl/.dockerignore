@@ -1,0 +1,4 @@
+# Fichiers à ne jamais copier dans l'image
+.env
+__pycache__/
+*.pyc
