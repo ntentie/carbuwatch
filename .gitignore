@@ -10,6 +10,7 @@ __pycache__/
 *.pyc
 venv/
 .venv/
+.pytest_cache/
 
 # Données téléchargées : trop lourdes, et l'ETL sait les retélécharger
 data/
