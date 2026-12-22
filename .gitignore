@@ -4,6 +4,7 @@
 !.env.example
 *.pem
 *.key
+.pytest_cache/
 
 # Python : cache et environnement virtuel, recréés sur chaque PC
 __pycache__/
