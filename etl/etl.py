@@ -47,7 +47,8 @@ def extraire(url: str) -> list[dict]:
 
 # -------------------------------------------------------------- 2. TRANSFORM
 def transformer(stations: list[dict], collecte_le: datetime) -> list[tuple]:
-    """Une station avec 3 carburants devient 3 lignes : (station, carburant, prix, maj, collecte_le).
+    """Une station avec 3 carburants devient 3 lignes :
+    (station, carburant, prix, maj, collecte_le, code_departement).
 
     Les carburants sans prix sont ignorés. Fonction pure : facile à tester avec pytest (ticket #14).
     """
@@ -56,12 +57,15 @@ def transformer(stations: list[dict], collecte_le: datetime) -> list[tuple]:
         station_id = station.get("id")
         if station_id is None:
             continue
+        departement = station.get("code_departement")
         for carburant in CARBURANTS:
             prix = station.get(f"{carburant}_prix")
             if prix is None:
                 continue
             maj = station.get(f"{carburant}_maj")
-            lignes.append((int(station_id), carburant, float(prix), maj, collecte_le))
+            lignes.append(
+                (int(station_id), carburant, float(prix), maj, collecte_le, departement)
+            )
     return lignes
 
 
@@ -77,9 +81,14 @@ CREATE TABLE IF NOT EXISTS releves (
 );
 """
 
+# La table existe déjà chez nous : CREATE TABLE IF NOT EXISTS ne l'ajouterait pas
+AJOUT_DEPARTEMENT = """
+ALTER TABLE releves ADD COLUMN IF NOT EXISTS code_departement TEXT;
+"""
+
 INSERTION = """
-INSERT INTO releves (station_id, carburant, prix, maj, collecte_le)
-VALUES (%s, %s, %s, %s, %s);
+INSERT INTO releves (station_id, carburant, prix, maj, collecte_le, code_departement)
+VALUES (%s, %s, %s, %s, %s, %s);
 """
 
 
@@ -95,6 +104,7 @@ def charger(lignes: list[tuple]) -> None:
     with connexion:  # valide (commit) si tout va bien, annule (rollback) en cas d'erreur
         with connexion.cursor() as curseur:
             curseur.execute(CREATION_TABLE)
+            curseur.execute(AJOUT_DEPARTEMENT)
             curseur.executemany(INSERTION, lignes)
     connexion.close()
     log.info("%d relevés enregistrés", len(lignes))
@@ -116,4 +126,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main ())
